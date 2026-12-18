@@ -200,7 +200,67 @@ footer b{color:var(--acid);font-weight:500}
   transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,opacity .3s;opacity:0;mix-blend-mode:difference}
 #ring.hot{width:64px;height:64px;background:rgba(212,255,58,.15)}
 
+
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--acid);z-index:60;box-shadow:0 0 14px var(--acid)}
+.name{cursor:default;user-select:none}
+.name .ch{display:inline-block;will-change:transform;transition:color .25s,text-shadow .25s}
+.name .ch.hot{color:var(--acid);text-shadow:0 0 40px rgba(212,255,58,.45)}
+.try{margin-top:26px;font-size:12.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 18px}
+.try b{color:var(--muted);font-weight:500}
+kbd{font-family:var(--mono);font-size:.9em;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 6px;color:var(--ink)}
+.ripple{position:fixed;border:1px solid var(--acid);border-radius:50%;pointer-events:none;z-index:3;transform:translate(-50%,-50%);animation:rip .9s cubic-bezier(.2,.8,.2,1) forwards}
+.ripple.b{animation-delay:.12s;border-color:var(--violet);opacity:0}
+@keyframes rip{from{width:0;height:0;opacity:1}to{width:300px;height:300px;opacity:0}}
+.pingtag{position:fixed;z-index:3;pointer-events:none;font-family:var(--mono);font-size:11px;color:var(--acid);transform:translate(-50%,-140%);animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translate(-50%,-320%);opacity:0}}
+
+/* playground */
+.pg{display:grid;grid-template-columns:330px 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 40px 120px rgba(0,0,0,.45)}
+.pg .eps{border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--bg2)}
+.ep{display:flex;gap:12px;align-items:center;font-family:var(--mono);font-size:13.5px;color:var(--muted);background:none;border:1px solid transparent;border-radius:11px;padding:13px 14px;cursor:pointer;text-align:left;transition:all .2s}
+.ep:hover{color:var(--ink);background:rgba(255,255,255,.03);transform:translateX(3px)}
+.ep.on{border-color:var(--line2);background:var(--card);color:var(--ink);box-shadow:inset 3px 0 0 var(--acid)}
+.ep .verb{font-size:10.5px;min-width:44px;text-align:center}
+.pg .hint{margin-top:auto;font-family:var(--mono);font-size:12px;color:var(--dim);padding:14px 6px 4px;line-height:1.7}
+.pg .out{padding:22px 26px;font-family:var(--mono);font-size:14px;line-height:1.8;min-height:470px;position:relative;overflow:hidden}
+.pg .url{display:flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:13px;background:var(--bg)}
+.pg .url .go{margin-left:auto;font:inherit;font-size:12px;background:var(--acid);color:#0a0c03;border:0;border-radius:6px;padding:5px 12px;cursor:pointer;font-weight:700}
+.pg .rh{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;color:var(--dim);padding-bottom:14px;border-bottom:1px dashed var(--line);margin-bottom:14px;min-height:34px}
+.pg .rh b{font-weight:700}
+.pg pre{white-space:pre-wrap;word-break:break-word;font-family:inherit}
+.pg .bar2{position:absolute;left:0;top:0;height:2px;background:var(--acid);width:0}
+
+/* terminal */
+#fab{position:fixed;right:22px;bottom:22px;z-index:60;font-family:var(--mono);font-size:13px;font-weight:500;background:var(--acid);color:#0a0c03;border:0;border-radius:999px;padding:13px 18px;cursor:pointer;box-shadow:0 10px 40px rgba(212,255,58,.3);display:flex;gap:10px;align-items:center;transition:transform .25s}
+#fab:hover{transform:translateY(-3px) scale(1.03)}
+#fab kbd{color:#0a0c03;border-color:rgba(0,0,0,.25);background:rgba(0,0,0,.08)}
+#tw{position:fixed;inset:0;z-index:150;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+#tw.open{display:flex}
+#tw .win{width:min(780px,94vw);height:min(480px,72vh);margin-bottom:6vh;background:#090b0e;border:1px solid var(--line2);border-radius:16px;box-shadow:0 30px 120px rgba(0,0,0,.7),0 0 0 1px rgba(212,255,58,.07);display:flex;flex-direction:column;overflow:hidden;animation:pop .4s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes pop{from{transform:translateY(40px) scale(.95);opacity:0}}
+#tw .tb{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--dim)}
+#tw .tb i{width:11px;height:11px;border-radius:50%;background:var(--line2)}
+#tw .tb i:first-child{background:var(--ember);cursor:pointer}
+#tw .tb span{margin-left:10px}
+#tw .tb em{margin-left:auto;font-style:normal}
+#tw .scr{flex:1;overflow:auto;padding:16px 18px;font-family:var(--mono);font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+#tw .scr a{color:var(--str);border-bottom:1px dashed}
+#tw .inp{display:flex;gap:10px;padding:13px 18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:14px}
+#tw input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit;caret-color:var(--acid)}
+.confetti{position:fixed;top:-40px;z-index:180;pointer-events:none;font-family:var(--mono);font-weight:700}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{30%{box-shadow:0 0 0 2px var(--acid),0 0 80px rgba(212,255,58,.35)}}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);opacity:0;z-index:190;font-family:var(--mono);font-size:13px;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;transition:all .35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
 @media (max-width:900px){
+  .pg{grid-template-columns:1fr}
+  .pg .eps{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;overflow-x:auto}
+  .ep{white-space:nowrap}.ep:hover{transform:none}
+  .pg .hint{display:none}
+  .pg .out{min-height:380px;padding:18px;font-size:12.5px}
+  #fab kbd{display:none}
+
   nav .links{display:none}
   .tagline,.feat .split,.stackgrid,.req{grid-template-columns:1fr}
   .tagline .side{border-left:0;padding-left:0;border-top:1px solid var(--line2);padding-top:14px}
@@ -231,6 +291,7 @@ footer b{color:var(--acid);font-weight:500}
   <button class="skip" id="skip">skip ↵</button>
 </div>
 
+<div id="prog"></div>
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div id="ring" aria-hidden="true"></div>
@@ -240,6 +301,7 @@ footer b{color:var(--acid);font-weight:500}
     <a href="#top" class="logo">{kalab.me}</a>
     <div class="links">
       <a href="#work" data-scr>/projects</a>
+      <a href="#play" data-scr>/playground</a>
       <a href="#log" data-scr>/experience</a>
       <a href="#stack" data-scr>/stack</a>
       <a href="#hire" data-scr>/hire</a>
@@ -273,7 +335,7 @@ footer b{color:var(--acid);font-weight:500}
     <a class="btn mag" href="#hire">POST /hire</a>
     <a class="btn mag" id="cv-link" href="#" target="_blank" rel="noopener">cv.pdf ↓</a>
   </div>
-  <div class="scrollhint"><i></i>scroll for the rest of the response</div>
+  <div class="try mono"><span>try →</span><b>hover my name</b><b>click anywhere</b><b>press <kbd>/</kbd> for a terminal</b></div>
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
@@ -285,6 +347,23 @@ footer b{color:var(--acid);font-weight:500}
     <p class="lead rv">Client work from my time at Macrosoft, plus things I've built on my own. Each card's status code says which is which: <span class="k mono">200</span> means the code is open, <span class="e mono">403</span> means it's private client code.</p>
     <div class="filters rv" id="filters"></div>
     <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="play">
+  <div class="wrap">
+    <div class="route rv"><span class="verb get">GET</span><span>/playground</span><span class="st">200 · interactive</span></div>
+    <h2 class="rv">Call the <em>API</em></h2>
+    <p class="lead rv">Don't just read about me. Query me. Pick an endpoint and watch the response stream in.</p>
+    <div class="pg rv">
+      <div class="eps" id="eps"></div>
+      <div class="out">
+        <div class="bar2" id="pgbar"></div>
+        <div class="url"><span class="verb" id="pgverb">GET</span><span id="pgurl"></span><button class="go" id="pggo">send ↵</button></div>
+        <div class="rh" id="pgrh"></div>
+        <pre id="pgout"></pre>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -348,10 +427,20 @@ footer b{color:var(--acid);font-weight:500}
 </section>
 </main>
 
+<button id="fab" aria-label="Open terminal"><span>&gt;_ terminal</span><kbd>/</kbd></button>
+<div id="tw" role="dialog" aria-label="Terminal">
+  <div class="win">
+    <div class="tb"><i id="twx" title="close"></i><i></i><i></i><span>guest@kalab.me: ~</span><em>esc to close</em></div>
+    <div class="scr" id="twscr"></div>
+    <div class="inp"><span class="k">❯</span><input id="twin" autocomplete="off" spellcheck="false" aria-label="Terminal input"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Kalab Sisay · Addis Ababa</span>
-    <span>response served in <b id="rt">…</b> · plain HTML, CSS &amp; JS</span>
+    <span>requests sent by you: <b id="pings">0</b> · served in <b id="rt">…</b> · plain HTML, CSS &amp; JS</span>
   </div>
 </footer>
 
@@ -491,10 +580,11 @@ else {
 
 /* ---------- hero intro ---------- */
 function intro(){
-  document.querySelectorAll("[data-dec]").forEach((el, i) => {
+  const ps = [...document.querySelectorAll("[data-dec]")].map((el, i) => {
     const txt = el.textContent; el.textContent = "";
-    setTimeout(() => scramble(el, txt, 1100), 250 + i * 220);
+    return new Promise(r => setTimeout(() => scramble(el, txt, 1100).then(r), 250 + i * 220));
   });
+  Promise.all(ps).then(() => window.__splitName && window.__splitName());
   const words = ["Django backends", "REST APIs", "real-time systems", "RAG chatbots", "LangGraph agents"];
   const sw = document.getElementById("swap"); let wi = 0;
   if (!RM) setInterval(() => { wi = (wi + 1) % words.length; scramble(sw, words[wi], 700); }, 2600);
@@ -547,7 +637,7 @@ function render(){
         <div class="m a" data-type="Refunds are accepted within 30 days of purchase, as long as the item is unused."></div>
         <div class="m src" data-src>source: policies.pdf · p.4</div>
       </div>` : "";
-    return `<article class="card ${cls}">
+    return `<article class="card ${cls}" id="p-${esc(p.slug)}">
       <div class="meta"><span>/projects/${esc(p.slug)}</span><span class="code ${priv?"pr":"ok"}">${priv?"403":"200"}</span></div>
       ${feat ? `<div class="split"><div><h3>${esc(p.title)}</h3>${body}</div>${chat}</div>` : `<h3>${esc(p.title)}</h3>${body}`}
       <div class="foot"><div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div><div class="lnk">${links.join("")}</div></div>
@@ -634,7 +724,7 @@ if (fine && !RM){
 
 /* ---------- packet field (canvas) ---------- */
 const cv2 = document.getElementById("field"), ctx = cv2.getContext("2d");
-let W, H, DPR, G = 44, packets = [];
+let W, H, DPR, G = 44, packets = [], curOff = 0;
 function size(){
   DPR = Math.min(devicePixelRatio || 1, 2);
   W = innerWidth; H = innerHeight;
@@ -652,7 +742,7 @@ function spawn(){
 let scrollY0 = 0; addEventListener("scroll", () => scrollY0 = scrollY, {passive:true});
 function draw(){
   ctx.clearRect(0,0,W,H);
-  const off = (scrollY0*.15) % G;
+  const off = (scrollY0*.15) % G; curOff = off;
   // dot grid, glowing near cursor
   for (let x = G/2; x < W; x += G){
     for (let y = G/2 - off; y < H + G; y += G){
@@ -688,6 +778,214 @@ else {
   let vis = true; document.addEventListener("visibilitychange", () => vis = !document.hidden);
   (function frame(){ if (vis) draw(); requestAnimationFrame(frame); })();
 }
+
+/* =================== interactive layer =================== */
+const $ = id => document.getElementById(id);
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2200); }
+
+/* --- name: letters react to cursor (spring physics) --- */
+let chars = [];
+window.__splitName = function(){
+  chars = [];
+  document.querySelectorAll(".name [data-dec]").forEach(el => {
+    const t = el.textContent;
+    el.innerHTML = [...t].map(c => `<span class="ch">${esc(c)}</span>`).join("");
+    [...el.children].forEach(c => chars.push({el:c, x:0, y:0, vx:0, vy:0, r:0, vr:0, s:1}));
+  });
+};
+const nameEl = $("name");
+nameEl.addEventListener("click", () => {          // tap / click: send a wave through the letters
+  chars.forEach((c, i) => setTimeout(() => { c.vy -= 26; c.vr += (Math.random()-.5)*30; }, i * 45));
+  confettiAt(innerWidth/2);
+});
+function nameLoop(){
+  const R = Math.max(220, innerWidth * .18);
+  for (const c of chars){
+    const r = c.el.getBoundingClientRect();
+    const cx = r.left + r.width/2 - c.x, cy = r.top + r.height/2 - c.y;
+    const dx = cx - mx, dy = cy - my, d = Math.hypot(dx, dy) || 1;
+    let f = d < R ? (1 - d/R) : 0; f = f*f;
+    const tx = (dx/d) * f * 70, ty = (dy/d) * f * 70, tr = (dx/d) * f * -22;
+    c.vx = (c.vx + (tx - c.x) * .14) * .74; c.x += c.vx;
+    c.vy = (c.vy + (ty - c.y) * .14) * .74; c.y += c.vy;
+    c.vr = (c.vr + (tr - c.r) * .14) * .74; c.r += c.vr;
+    const sc = 1 + f * .12;
+    c.el.style.transform = `translate(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px) rotate(${c.r.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+    c.el.classList.toggle("hot", f > .12);
+  }
+}
+
+/* --- click anywhere: ripple + packets burst --- */
+let pings = 0;
+addEventListener("click", e => {
+  if (e.target.closest("a,button,input,.card,#tw,.pg,.name,#boot")) return;
+  const x = e.clientX, y = e.clientY;
+  pings++; $("pings").textContent = pings;
+  ["", " b"].forEach(k => { const r = document.createElement("div"); r.className = "ripple" + k; r.style.left = x+"px"; r.style.top = y+"px"; document.body.appendChild(r); setTimeout(() => r.remove(), 1200); });
+  const tag = document.createElement("div"); tag.className = "pingtag"; tag.style.left = x+"px"; tag.style.top = y+"px";
+  tag.textContent = `200 OK · ${8 + (Math.random()*30|0)}ms`; document.body.appendChild(tag); setTimeout(() => tag.remove(), 1100);
+  if (RM) return;
+  const hl = Math.round((y - G/2 + curOff)/G)*G, vl = Math.round((x - G/2)/G)*G;
+  const hues = ["212,255,58","165,139,255","255,122,69"];
+  for (const dir of [1,-1]){
+    packets.push({horiz:true, dir, lane:hl, p:vl + G/2, v:5 + Math.random()*4, len:120, hue:hues[pings%3], turn:-1});
+    packets.push({horiz:false, dir, lane:vl, p:hl + G/2 - curOff, v:5 + Math.random()*4, len:120, hue:hues[(pings+1)%3], turn:-1});
+  }
+  if (pings === 10) toast("10 requests. you're load-testing me 😄");
+  if (pings === 25) { toast("rate limit reached: 429 (just kidding)"); confettiAt(x); }
+});
+
+/* --- confetti made of code --- */
+function confettiAt(x0){
+  if (RM) return;
+  const bits = ["{","}","<",">","/>","200","✳",";","()","[]","=>","#"], cols = ["#d4ff3a","#a58bff","#ff7a45","#ece9e1","#f3d9a4"];
+  for (let i = 0; i < 70; i++){
+    const s = document.createElement("span"); s.className = "confetti";
+    s.textContent = bits[Math.random()*bits.length|0];
+    s.style.left = (x0 == null ? Math.random()*innerWidth : x0 + (Math.random()-.5)*innerWidth*.9) + "px";
+    s.style.color = cols[Math.random()*cols.length|0]; s.style.fontSize = (12 + Math.random()*22) + "px";
+    document.body.appendChild(s);
+    const a = s.animate([{transform:"translate(0,0) rotate(0)", opacity:1},
+      {transform:`translate(${(Math.random()-.5)*300}px,${innerHeight + 80}px) rotate(${(Math.random()-.5)*900}deg)`, opacity:.9}],
+      {duration:1800 + Math.random()*1800, delay:Math.random()*300, easing:"cubic-bezier(.25,.6,.45,1)"});
+    a.onfinish = () => s.remove();
+  }
+}
+
+/* --- API playground --- */
+const now = () => { try { return new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Addis_Ababa",hour:"2-digit",minute:"2-digit"}).format(new Date()); } catch(e){ return "UTC+3"; } };
+const contactObj = () => Object.fromEntries([["github",CONFIG.github],["email",CONFIG.email],["linkedin",CONFIG.linkedin],["upwork",CONFIG.upwork]].filter(x => x[1]));
+const EPS = [
+  {v:"GET", u:"/api/v1/me", code:200, body:() => ({name:"Kalab Sisay", role:"Backend Developer", location:"Addis Ababa, Ethiopia", timezone:"UTC+3", local_time:now(),
+     experience:{years:2, remote:true, company:"Macrosoft.sk"}, focus:["Django REST APIs","real-time WebSockets","LLM features"], available_for_work:true})},
+  {v:"GET", u:"/api/v1/projects", code:200, body:() => ({count:PROJECTS.length, results:PROJECTS.map(p => ({slug:p.slug, title:p.title, kind:p.kind, source:p.repo || (p.kind.startsWith("Client") ? "private" : "on request")}))})},
+  {v:"GET", u:"/api/v1/projects/docs-qa-api", code:200, body:() => { const p = PROJECTS[0]; return {title:p.title, summary:p.summary, stack:p.tags, features:p.points, repo:p.repo}; }},
+  {v:"GET", u:"/api/v1/stack", code:200, body:() => ({backend:["Python","Django","DRF","Channels","Flask"], ai:["LangChain","LangGraph","Chroma","Gemini"], data:["MySQL","SQL"], tools:["Linux","Git","HTMX","PySide6/QML"]})},
+  {v:"POST", u:"/api/v1/hire", code:201, req:{project:"your idea here", type:"freelance | contract | full-time"},
+     body:() => ({status:"created", message:"Request received. Let's talk about what you're building.", reply_within:"24h", contact:contactObj()})},
+  {v:"GET", u:"/api/v1/coffee", code:418, body:() => ({error:"I'm a teapot", detail:"This server runs on coffee, but this endpoint only brews tea."})}
+];
+const statusTxt = {200:"OK", 201:"Created", 418:"I'm a teapot"};
+function hl(o){
+  return esc(JSON.stringify(o, null, 2)).replace(/(&quot;(?:[^&]|&(?!quot;))*?&quot;)(\s*:)?|\b(true|false|null)\b|-?\b\d+(?:\.\d+)?\b/g,
+    (m, str, colon) => str ? (colon ? `<span class="k">${str}</span>${colon}` : `<span class="s">${str}</span>`) : `<span class="n">${m}</span>`);
+}
+let pgTok = 0, pgSel = 0;
+$("eps").innerHTML = EPS.map((e, i) => `<button class="ep${i?"":" on"}" data-i="${i}"><span class="verb ${e.v==="POST"?"post":"get"}">${e.v}</span>${esc(e.u.replace("/api/v1",""))}</button>`).join("")
+  + `<div class="hint">tip: these are also commands<br>in the terminal. press <kbd>/</kbd></div>`;
+$("eps").addEventListener("click", e => { const b = e.target.closest(".ep"); if (!b) return;
+  $("eps").querySelectorAll(".ep").forEach(x => x.classList.toggle("on", x === b)); pgSel = +b.dataset.i; call(pgSel); });
+$("pggo").onclick = () => call(pgSel);
+async function call(i){
+  const ep = EPS[i], tok = ++pgTok, out = $("pgout"), rh = $("pgrh"), bar = $("pgbar");
+  $("pgverb").textContent = ep.v; $("pgverb").className = "verb " + (ep.v === "POST" ? "post" : "get");
+  $("pgurl").textContent = "https://kalab.me" + ep.u;
+  const ms = 40 + (Math.random()*160|0);
+  rh.innerHTML = '<span class="k">⠋ sending request…</span>';
+  out.innerHTML = ep.req ? `<span class="c">// request body</span>\n${hl(ep.req)}\n` : "";
+  bar.style.transition = "none"; bar.style.width = "0"; bar.offsetWidth;
+  bar.style.transition = `width ${ms}ms linear`; bar.style.width = "70%";
+  const spin = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"; let si = 0;
+  const sp = setInterval(() => { if (tok === pgTok) rh.innerHTML = `<span class="k">${spin[si++%10]} sending request…</span>`; }, 70);
+  await new Promise(r => setTimeout(r, ms + 250)); clearInterval(sp);
+  if (tok !== pgTok) return;
+  bar.style.transition = "width .3s, opacity .6s .3s"; bar.style.width = "100%";
+  setTimeout(() => { if (tok === pgTok){ bar.style.opacity = 0; setTimeout(() => { bar.style.width = 0; bar.style.opacity = 1; }, 700); } }, 300);
+  const col = ep.code >= 400 ? "e" : "k";
+  rh.innerHTML = `<span>status <b class="${col}">${ep.code} ${statusTxt[ep.code]}</b></span><span>time <b class="n">${ms}ms</b></span><span>content-type <b class="s">application/json</b></span>`;
+  const lines = hl(ep.body()).split("\n"), pre = out.innerHTML + (ep.req ? `\n<span class="c">// response</span>\n` : "");
+  let acc = "";
+  for (const ln of lines){ if (tok !== pgTok) return; acc += ln + "\n"; out.innerHTML = pre + acc + '<span class="k">▍</span>'; if (!RM) await new Promise(r => setTimeout(r, 28)); }
+  out.innerHTML = pre + acc;
+  if (ep.code === 201) confettiAt(null);
+}
+const pgIO = new IntersectionObserver(es => { if (es[0].isIntersecting){ call(0); pgIO.disconnect(); } }, {threshold:.3});
+pgIO.observe(document.querySelector(".pg"));
+
+/* --- terminal --- */
+const tw = $("tw"), scr = $("twscr"), inp = $("twin");
+const hist = []; let hi = 0;
+const print = (h = "") => { scr.innerHTML += h + "\n"; scr.scrollTop = scr.scrollHeight; };
+const banner = () => print(`<span class="k">kalab.me</span> shell v1.0 · type <span class="k">help</span> to see what I can do\n`);
+const goTo = sel => { closeTerm(); setTimeout(() => document.querySelector(sel).scrollIntoView({behavior: RM ? "auto" : "smooth"}), 150); };
+const CMDS = {
+  help: () => print(
+`<span class="k">whoami</span>          who is this guy
+<span class="k">ls</span>              list projects
+<span class="k">open</span> &lt;n|name&gt;   jump to a project (e.g. open 1)
+<span class="k">curl</span> &lt;endpoint&gt; call the API (me, projects, stack, hire, coffee)
+<span class="k">stack</span>           what I build with
+<span class="k">contact</span>         how to reach me
+<span class="k">github</span>          open my GitHub
+<span class="k">date</span>            my local time
+<span class="k">sudo hire kalab</span> you know you want to
+<span class="k">clear</span> · <span class="k">exit</span>`),
+  whoami: () => print(`Kalab Sisay, backend developer in Addis Ababa (UTC+3).\n2+ years of remote work for a European company: Django, REST APIs, WebSockets.\nThese days also building LLM features with LangChain and LangGraph.`),
+  ls: () => print(PROJECTS.map((p, i) => `<span class="n">${String(i+1).padStart(2,"0")}</span>  <span class="k">${esc(p.slug.padEnd(22))}</span><span class="c">${esc(p.kind)}</span>`).join("\n")),
+  open: a => {
+    const q = (a[0] || "").toLowerCase(); const p = PROJECTS[+q - 1] || PROJECTS.find(x => x.slug.includes(q) || x.title.toLowerCase().includes(q));
+    if (!q || !p) return print(`<span class="e">open: no project "${esc(q)}"</span>. try <span class="k">ls</span>`);
+    print(`opening <span class="k">${esc(p.title)}</span>…`);
+    if (active !== "All") document.querySelector('.chip[data-c="All"]').click();
+    setTimeout(() => { closeTerm(); const c = $("p-" + p.slug); c.scrollIntoView({behavior: RM ? "auto" : "smooth", block:"center"}); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); }, 350);
+  },
+  curl: a => {
+    const q = (a.join(" ").match(/(me|projects\/docs-qa-api|projects|stack|hire|coffee)/) || [])[1];
+    const i = EPS.findIndex(e => e.u.endsWith("/" + q));
+    if (i < 0) return print(`<span class="e">curl: (6) could not resolve endpoint</span>. try <span class="k">curl me</span>`);
+    print(`<span class="c">HTTP/1.1 ${EPS[i].code} ${statusTxt[EPS[i].code]}</span>\n` + hl(EPS[i].body()));
+    if (EPS[i].code === 201) confettiAt(null);
+  },
+  stack: () => CMDS.curl(["stack"]),
+  contact: () => { const c = contactObj(); print(Object.entries(c).map(([k, v]) => `<span class="k">${k.padEnd(9)}</span><a href="${esc(k==="email"?"mailto:"+v:v)}" target="_blank" rel="noopener">${esc(v)}</a>`).join("\n") || "add your links in CONFIG"); },
+  github: () => { print("opening github…"); open(CONFIG.github, "_blank", "noopener"); },
+  date: () => print(`${now()} in Addis Ababa (UTC+3)`),
+  sudo: a => {
+    if (a.join(" ").toLowerCase() === "hire kalab"){ print(`<span class="k">[sudo] access granted.</span> excellent decision.\nscrolling you to the contact form…`); confettiAt(null); setTimeout(() => goTo("#hire"), 900); }
+    else print(`<span class="e">sudo: permission denied.</span> nice try. (hint: sudo hire kalab)`);
+  },
+  clear: () => { scr.innerHTML = ""; },
+  exit: () => closeTerm(),
+  rm: () => print(`<span class="e">rm: nope.</span> this portfolio is read-only. try <span class="k">sudo hire kalab</span> instead`),
+  hello: () => print("hey 👋 type help"), hi: () => CMDS.hello(), cd: () => print("you're already home."), pwd: () => print("/home/guest/kalab.me"),
+  echo: a => print(esc(a.join(" "))), ping: () => print("pong · 0.4ms"), vim: () => print("you can check in but you can never :q. (type exit)")
+};
+function run(line){
+  print(`<span class="k">❯</span> ${esc(line)}`);
+  const [c, ...a] = line.trim().split(/\s+/);
+  if (!c) return;
+  (CMDS[c.toLowerCase()] || (() => print(`<span class="e">command not found: ${esc(c)}</span> · try <span class="k">help</span>`)))(a);
+}
+function openTerm(){ tw.classList.add("open"); if (!scr.innerHTML) { banner(); CMDS.help(); print(""); } setTimeout(() => inp.focus(), 50); }
+function closeTerm(){ tw.classList.remove("open"); }
+$("fab").onclick = openTerm; $("twx").onclick = closeTerm;
+tw.addEventListener("click", e => { if (e.target === tw) closeTerm(); });
+inp.addEventListener("keydown", e => {
+  if (e.key === "Enter"){ const v = inp.value; if (v.trim()){ hist.push(v); hi = hist.length; } inp.value = ""; run(v); }
+  else if (e.key === "ArrowUp"){ if (hi > 0) inp.value = hist[--hi]; e.preventDefault(); }
+  else if (e.key === "ArrowDown"){ inp.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ""); e.preventDefault(); }
+  else if (e.key === "Tab"){ e.preventDefault(); const m = Object.keys(CMDS).filter(k => k.startsWith(inp.value)); if (m.length === 1) inp.value = m[0] + " "; else if (m.length) print(m.join("  ")); }
+  else if (e.key === "Escape") closeTerm();
+});
+let typed = "";
+addEventListener("keydown", e => {
+  if (!booted || e.target.matches("input,textarea")) return;
+  if ((e.key === "/" || e.key === "`") && !tw.classList.contains("open")){ e.preventDefault(); openTerm(); return; }
+  if (e.key === "Escape") closeTerm();
+  if (e.key.length === 1){ typed = (typed + e.key.toLowerCase()).slice(-6); if (typed.endsWith("hire")){ toast("you typed 'hire'. I like where this is going."); confettiAt(null); } }
+});
+
+/* --- scroll: progress bar + marquee skew --- */
+const prog = $("prog"), mqEl = document.querySelector(".marquee");
+let lastY = scrollY, vel = 0;
+(function sloop(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+  vel = vel * .88 + (scrollY - lastY) * .12; lastY = scrollY;
+  if (!RM){ const k = Math.max(-14, Math.min(14, vel * .5)); mqEl.style.transform = `rotate(-1.2deg) scale(1.03) skewX(${(-k).toFixed(2)}deg)`; }
+  if (!RM && chars.length && scrollY < innerHeight * 1.1) nameLoop();
+  requestAnimationFrame(sloop);
+})();
 })();
 </script>
 </body>
